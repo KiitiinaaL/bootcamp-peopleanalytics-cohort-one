@@ -1,0 +1,13 @@
+employee_id,employee_name,manager_id,status,department
+E001,Alex Rivera,,Active,Executive
+E002,Jordan Lee,E001,Active,Engineering
+E003,Sam Patel,E001,Active,People
+E004,Taylor Kim,E002,Active,Engineering
+E005,Chris Morgan,E002,Active,Engineering
+E006,Robin Chen,E002,Active,Engineering
+E007,Casey Wright,E003,Active,People
+E008,Drew Adams,E003,Active,People
+E009,Jamie Fox,E002,Terminated,Engineering
+E010,Morgan Blake,E004,Active,Engineering
+E011,Avery Stone,E004,Active,Engineering
+E012,Riley Park,E003,Terminated,People
