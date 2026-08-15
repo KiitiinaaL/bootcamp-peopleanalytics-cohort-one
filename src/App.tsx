@@ -3,7 +3,7 @@ import { FileUpload } from './components/FileUpload'
 import { ColumnMapper } from './components/ColumnMapper'
 import { KpiCard } from './components/KpiCard'
 import { DataPreviewTable } from './components/DataPreviewTable'
-import { parseCsvFile } from './lib/csv'
+import { parseSpreadsheetFile } from './lib/parseFile'
 import { autoDetectMapping } from './lib/columnDetect'
 import { computeMetrics } from './lib/metrics'
 import type { ColumnMapping, CsvRow } from './types'
@@ -27,9 +27,9 @@ export default function App() {
     setError(null)
     setFileName(file.name)
     try {
-      const parsed = await parseCsvFile(file)
+      const parsed = await parseSpreadsheetFile(file)
       if (parsed.headers.length === 0 || parsed.rows.length === 0) {
-        setError('The CSV appears to be empty or has no header row.')
+        setError('The file appears to be empty or has no header row.')
         return
       }
       setHeaders(parsed.headers)
@@ -37,7 +37,7 @@ export default function App() {
       setMapping(autoDetectMapping(parsed.headers))
       setStage('mapping')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to parse CSV file.')
+      setError(err instanceof Error ? err.message : 'Failed to parse the uploaded file.')
     }
   }
 
